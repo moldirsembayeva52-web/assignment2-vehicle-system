@@ -1,0 +1,54 @@
+=== Vehicle processing (4 vehicles) ===
+--- Toyota (Car) ---
+Toyota car: engine started with the key fob (fuel: Petrol).
+Brand: Toyota | Year: 2021
+Type: Car | Doors: 4 | Fuel: Petrol
+Toyota car: engine stopped and doors locked.
+
+--- Yamaha (Motorcycle) ---
+Yamaha motorcycle: engine started with the kick starter.
+Brand: Yamaha | Year: 2019
+Type: Motorcycle | Sidecar: no
+Yamaha motorcycle: engine stopped and kickstand lowered.
+
+--- Volvo (Truck) ---
+Volvo truck: diesel engine started and air brakes released.
+Brand: Volvo | Year: 2018
+Type: Truck | Capacity: 18.5 t | Axles: 3
+Volvo truck: engine stopped and parking brake set.
+
+--- Tesla (ElectricCar) ---
+Tesla electric car: silent start, 75.0 kWh battery ready.
+Brand: Tesla | Year: 2023
+Type: Car | Doors: 4 | Fuel: Electric
+Battery: 75.0 kWh
+Tesla electric car: motor off and charging port unlocked.
+
+=== Driver information ===
+Toyota -> Driver: Aruzhan Bekova | License: KZ-100245
+Yamaha -> Driver: Aruzhan Bekova | License: KZ-100245
+Volvo -> Driver: Marat Sadykov | License: KZ-200871
+Tesla -> Driver: none assigned to this Tesla
+
+=== Self-tests ===
+[PASS] Car passes brand/year to Vehicle via super()
+[PASS] Motorcycle passes brand/year to Vehicle via super()
+[PASS] Truck passes brand/year to Vehicle via super()
+[PASS] ElectricCar chains through Car to Vehicle (multi-level)
+[PASS] Car.startEngine() prints car-specific text
+[PASS] Motorcycle.startEngine() prints motorcycle-specific text
+[PASS] Truck.stopEngine() prints truck-specific text
+[PASS] ElectricCar overrides Car.startEngine()
+[PASS] displayInfo() starts with brand and year from Vehicle
+[PASS] Driver is shared by two vehicles (aggregation)
+[PASS] Different vehicle can have a different driver
+[PASS] Vehicle without driver returns null and hasDriver() is false
+[PASS] displayDriver() is safe when no driver is assigned
+[PASS] Array stores all four vehicles
+[PASS] Array holds four different runtime types
+[PASS] Loop-based calls completed without exceptions (tests reached)
+[PASS] Blank brand is rejected
+[PASS] Impossible year is rejected
+[PASS] Zero capacity is rejected
+[PASS] Blank driver name is rejected
+Result: 20 passed, 0 failed
